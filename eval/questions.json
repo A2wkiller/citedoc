@@ -1,47 +1,372 @@
 [
-{"q":"What is the maximum line length PEP 8 recommends?","doc":"pep-0008.rst","gold":"maximum of 79 characters","split":"dev"},
-{"q":"How many spaces per indentation level does PEP 8 recommend?","doc":"pep-0008.rst","gold":"4 spaces per indentation level","split":"dev"},
-{"q":"What naming style does PEP 8 recommend for class names?","doc":"pep-0008.rst","gold":"CapWords","split":"dev"},
-{"q":"What is the walrus operator formally called?","doc":"pep-0572.rst","gold":"Assignment Expressions","split":"dev"},
-{"q":"What notation does PEP 572 use for assignment expressions?","doc":"pep-0572.rst","gold":"NAME := expr","split":"dev"},
-{"q":"Which PEP introduced f-strings and what do they stand for literal string interpolation?","doc":"pep-0498.rst","gold":"Literal String Interpolation","split":"dev"},
-{"q":"What prefix character marks an f-string literal?","doc":"pep-0498.rst","gold":"f-strings","split":"dev"},
-{"q":"What does PEP 585 let you use instead of typing.List?","doc":"pep-0585.rst","gold":"Type Hinting Generics In Standard Collections","split":"dev"},
-{"q":"What statement does PEP 634 add to Python?","doc":"pep-0634.rst","gold":"match","split":"dev"},
-{"q":"What is the Zen of Python rule about explicit and implicit?","doc":"pep-0020.rst","gold":"Explicit is better than implicit","split":"dev"},
-{"q":"According to the Zen of Python, what is better than complex?","doc":"pep-0020.rst","gold":"Simple is better than complex","split":"dev"},
-{"q":"What should a docstring one-liner end with according to PEP 257?","doc":"pep-0257.rst","gold":"period","split":"dev"},
-{"q":"What quotes should be used for docstrings in PEP 257?","doc":"pep-0257.rst","gold":"\"\"\"triple double quotes\"\"\"","split":"dev"},
-{"q":"What does PEP 484 say about type hints at runtime?","doc":"pep-0484.rst","gold":"no type checking happens at runtime","split":"dev"},
-{"q":"What is the name of the typing construct for a value that may be None in PEP 484?","doc":"pep-0484.rst","gold":"Optional","split":"dev"},
-{"q":"How should module level dunder names be placed according to PEP 8?","doc":"pep-0008.rst","gold":"__all__","split":"test"},
-{"q":"How should imports be grouped according to PEP 8?","doc":"pep-0008.rst","gold":"Standard library imports","split":"test"},
-{"q":"What does PEP 8 say about comparisons to None?","doc":"pep-0008.rst","gold":"is not","split":"test"},
-{"q":"What does PEP 572 say about unparenthesized assignment expressions at the top level of an expression statement?","doc":"pep-0572.rst","gold":"unparenthesized","split":"test"},
-{"q":"What does PEP 572 propose for comprehension scoping of the target of an assignment expression?","doc":"pep-0572.rst","gold":"comprehension","split":"test"},
-{"q":"Can f-strings contain backslashes inside expression portions per PEP 498?","doc":"pep-0498.rst","gold":"backslash","split":"test"},
-{"q":"How are f-strings evaluated at runtime according to PEP 498?","doc":"pep-0498.rst","gold":"evaluated at run","split":"test"},
-{"q":"Which builtin generic types does PEP 585 say support subscripting such as list[int]?","doc":"pep-0585.rst","gold":"list","split":"test"},
-{"q":"What is a capture pattern in PEP 634?","doc":"pep-0634.rst","gold":"capture pattern","split":"test"},
-{"q":"What does a wildcard pattern do in PEP 634?","doc":"pep-0634.rst","gold":"wildcard","split":"test"},
-{"q":"What does the Zen of Python say about readability?","doc":"pep-0020.rst","gold":"Readability counts","split":"test"},
-{"q":"What does the Zen of Python say about errors?","doc":"pep-0020.rst","gold":"Errors should never pass silently","split":"test"},
-{"q":"How should multi-line docstrings be structured in PEP 257?","doc":"pep-0257.rst","gold":"summary line","split":"test"},
-{"q":"What does PEP 257 say about docstring indentation processing?","doc":"pep-0257.rst","gold":"indentation","split":"test"},
-{"q":"What does PEP 484 say about the Any type?","doc":"pep-0484.rst","gold":"Any","split":"test"},
-{"q":"How does PEP 484 describe type aliases?","doc":"pep-0484.rst","gold":"alias","split":"test"},
-{"q":"Who won the 2022 FIFA World Cup?","doc":null,"split":"dev"},
-{"q":"What is the capital of Australia?","doc":null,"split":"dev"},
-{"q":"How do I train a convolutional neural network with PyTorch?","doc":null,"split":"dev"},
-{"q":"What is the boiling point of water at sea level?","doc":null,"split":"dev"},
-{"q":"Which database does Django use by default?","doc":null,"split":"dev"},
-{"q":"What is the price of Bitcoin today?","doc":null,"split":"dev"},
-{"q":"How many moons does Jupiter have?","doc":null,"split":"dev"},
-{"q":"Who wrote the novel Pride and Prejudice?","doc":null,"split":"test"},
-{"q":"What is the recommended dosage of paracetamol for adults?","doc":null,"split":"test"},
-{"q":"How do I configure nginx as a reverse proxy?","doc":null,"split":"test"},
-{"q":"What is the speed of light in a vacuum?","doc":null,"split":"test"},
-{"q":"What year did the Berlin Wall fall?","doc":null,"split":"test"},
-{"q":"How do I deploy a Kubernetes cluster on AWS?","doc":null,"split":"test"},
-{"q":"What is the tallest mountain in the world?","doc":null,"split":"test"}
+ {
+  "q": "What is the maximum line length PEP 8 recommends?",
+  "doc": "pep-0008.rst",
+  "gold": "maximum of 79 characters",
+  "split": "dev"
+ },
+ {
+  "q": "How many spaces per indentation level does PEP 8 recommend?",
+  "doc": "pep-0008.rst",
+  "gold": "4 spaces per indentation level",
+  "split": "dev"
+ },
+ {
+  "q": "What naming style does PEP 8 recommend for class names?",
+  "doc": "pep-0008.rst",
+  "gold": "CapWords",
+  "split": "dev"
+ },
+ {
+  "q": "What is the walrus operator formally called?",
+  "doc": "pep-0572.rst",
+  "gold": "Assignment Expressions",
+  "split": "dev"
+ },
+ {
+  "q": "What notation does PEP 572 use for assignment expressions?",
+  "doc": "pep-0572.rst",
+  "gold": "NAME := expr",
+  "split": "dev"
+ },
+ {
+  "q": "Which PEP introduced f-strings and what do they stand for literal string interpolation?",
+  "doc": "pep-0498.rst",
+  "gold": "Literal String Interpolation",
+  "split": "dev"
+ },
+ {
+  "q": "What prefix character marks an f-string literal?",
+  "doc": "pep-0498.rst",
+  "gold": "f-strings",
+  "split": "dev"
+ },
+ {
+  "q": "What does PEP 585 let you use instead of typing.List?",
+  "doc": "pep-0585.rst",
+  "gold": "Type Hinting Generics In Standard Collections",
+  "split": "dev"
+ },
+ {
+  "q": "What statement does PEP 634 add to Python?",
+  "doc": "pep-0634.rst",
+  "gold": "match",
+  "split": "dev"
+ },
+ {
+  "q": "What is the Zen of Python rule about explicit and implicit?",
+  "doc": "pep-0020.rst",
+  "gold": "Explicit is better than implicit",
+  "split": "dev"
+ },
+ {
+  "q": "According to the Zen of Python, what is better than complex?",
+  "doc": "pep-0020.rst",
+  "gold": "Simple is better than complex",
+  "split": "dev"
+ },
+ {
+  "q": "What should a docstring one-liner end with according to PEP 257?",
+  "doc": "pep-0257.rst",
+  "gold": "period",
+  "split": "dev"
+ },
+ {
+  "q": "What quotes should be used for docstrings in PEP 257?",
+  "doc": "pep-0257.rst",
+  "gold": "\"\"\"triple double quotes\"\"\"",
+  "split": "dev"
+ },
+ {
+  "q": "What does PEP 484 say about type hints at runtime?",
+  "doc": "pep-0484.rst",
+  "gold": "no type checking happens at runtime",
+  "split": "dev"
+ },
+ {
+  "q": "What is the name of the typing construct for a value that may be None in PEP 484?",
+  "doc": "pep-0484.rst",
+  "gold": "Optional",
+  "split": "dev"
+ },
+ {
+  "q": "How should module level dunder names be placed according to PEP 8?",
+  "doc": "pep-0008.rst",
+  "gold": "__all__",
+  "split": "test"
+ },
+ {
+  "q": "How should imports be grouped according to PEP 8?",
+  "doc": "pep-0008.rst",
+  "gold": "Standard library imports",
+  "split": "test"
+ },
+ {
+  "q": "What does PEP 8 say about comparisons to None?",
+  "doc": "pep-0008.rst",
+  "gold": "is not",
+  "split": "test"
+ },
+ {
+  "q": "What does PEP 572 say about unparenthesized assignment expressions at the top level of an expression statement?",
+  "doc": "pep-0572.rst",
+  "gold": "unparenthesized",
+  "split": "test"
+ },
+ {
+  "q": "What does PEP 572 propose for comprehension scoping of the target of an assignment expression?",
+  "doc": "pep-0572.rst",
+  "gold": "comprehension",
+  "split": "test"
+ },
+ {
+  "q": "Can f-strings contain backslashes inside expression portions per PEP 498?",
+  "doc": "pep-0498.rst",
+  "gold": "backslash",
+  "split": "test"
+ },
+ {
+  "q": "How are f-strings evaluated at runtime according to PEP 498?",
+  "doc": "pep-0498.rst",
+  "gold": "evaluated at run",
+  "split": "test"
+ },
+ {
+  "q": "Which builtin generic types does PEP 585 say support subscripting such as list[int]?",
+  "doc": "pep-0585.rst",
+  "gold": "list",
+  "split": "test"
+ },
+ {
+  "q": "What is a capture pattern in PEP 634?",
+  "doc": "pep-0634.rst",
+  "gold": "capture pattern",
+  "split": "test"
+ },
+ {
+  "q": "What does a wildcard pattern do in PEP 634?",
+  "doc": "pep-0634.rst",
+  "gold": "wildcard",
+  "split": "test"
+ },
+ {
+  "q": "What does the Zen of Python say about readability?",
+  "doc": "pep-0020.rst",
+  "gold": "Readability counts",
+  "split": "test"
+ },
+ {
+  "q": "What does the Zen of Python say about errors?",
+  "doc": "pep-0020.rst",
+  "gold": "Errors should never pass silently",
+  "split": "test"
+ },
+ {
+  "q": "How should multi-line docstrings be structured in PEP 257?",
+  "doc": "pep-0257.rst",
+  "gold": "summary line",
+  "split": "test"
+ },
+ {
+  "q": "What does PEP 257 say about docstring indentation processing?",
+  "doc": "pep-0257.rst",
+  "gold": "indentation",
+  "split": "test"
+ },
+ {
+  "q": "What does PEP 484 say about the Any type?",
+  "doc": "pep-0484.rst",
+  "gold": "Any",
+  "split": "test"
+ },
+ {
+  "q": "How does PEP 484 describe type aliases?",
+  "doc": "pep-0484.rst",
+  "gold": "alias",
+  "split": "test"
+ },
+ {
+  "q": "Who won the 2022 FIFA World Cup?",
+  "doc": null,
+  "split": "dev"
+ },
+ {
+  "q": "What is the capital of Australia?",
+  "doc": null,
+  "split": "dev"
+ },
+ {
+  "q": "How do I train a convolutional neural network with PyTorch?",
+  "doc": null,
+  "split": "dev"
+ },
+ {
+  "q": "What is the boiling point of water at sea level?",
+  "doc": null,
+  "split": "dev"
+ },
+ {
+  "q": "Which database does Django use by default?",
+  "doc": null,
+  "split": "dev"
+ },
+ {
+  "q": "What is the price of Bitcoin today?",
+  "doc": null,
+  "split": "dev"
+ },
+ {
+  "q": "How many moons does Jupiter have?",
+  "doc": null,
+  "split": "dev"
+ },
+ {
+  "q": "Who wrote the novel Pride and Prejudice?",
+  "doc": null,
+  "split": "test"
+ },
+ {
+  "q": "What is the recommended dosage of paracetamol for adults?",
+  "doc": null,
+  "split": "test"
+ },
+ {
+  "q": "How do I configure nginx as a reverse proxy?",
+  "doc": null,
+  "split": "test"
+ },
+ {
+  "q": "What is the speed of light in a vacuum?",
+  "doc": null,
+  "split": "test"
+ },
+ {
+  "q": "What year did the Berlin Wall fall?",
+  "doc": null,
+  "split": "test"
+ },
+ {
+  "q": "How do I deploy a Kubernetes cluster on AWS?",
+  "doc": null,
+  "split": "test"
+ },
+ {
+  "q": "What is the tallest mountain in the world?",
+  "doc": null,
+  "split": "test"
+ },
+ {
+  "q": "Which indentation method does PEP 8 prefer, tabs or spaces?",
+  "doc": "pep-0008.rst",
+  "gold": "Spaces are the preferred indentation method",
+  "split": "test2"
+ },
+ {
+  "q": "What does the Zen of Python say about namespaces?",
+  "doc": "pep-0020.rst",
+  "gold": "honking great idea",
+  "split": "test2"
+ },
+ {
+  "q": "What does the Zen of Python say about now versus never?",
+  "doc": "pep-0020.rst",
+  "gold": "Now is better than never",
+  "split": "test2"
+ },
+ {
+  "q": "What should you do in the face of ambiguity according to the Zen of Python?",
+  "doc": "pep-0020.rst",
+  "gold": "refuse the temptation to guess",
+  "split": "test2"
+ },
+ {
+  "q": "What is better than nested in the Zen of Python?",
+  "doc": "pep-0020.rst",
+  "gold": "Flat is better than nested",
+  "split": "test2"
+ },
+ {
+  "q": "What is an irrefutable pattern in PEP 634?",
+  "doc": "pep-0634.rst",
+  "gold": "irrefutable",
+  "split": "test2"
+ },
+ {
+  "q": "What is a guard in a match case in PEP 634?",
+  "doc": "pep-0634.rst",
+  "gold": "guard",
+  "split": "test2"
+ },
+ {
+  "q": "How does PEP 634 describe a sequence pattern?",
+  "doc": "pep-0634.rst",
+  "gold": "sequence pattern",
+  "split": "test2"
+ },
+ {
+  "q": "How does PEP 634 describe a mapping pattern?",
+  "doc": "pep-0634.rst",
+  "gold": "mapping pattern",
+  "split": "test2"
+ },
+ {
+  "q": "Which section of PEP 8 covers avoiding extraneous whitespace?",
+  "doc": "pep-0008.rst",
+  "gold": "Pet Peeves",
+  "split": "test2"
+ },
+ {
+  "q": "What does PEP 8 say about inline comments?",
+  "doc": "pep-0008.rst",
+  "gold": "Inline Comments",
+  "split": "test2"
+ },
+ {
+  "q": "How should block comments be written according to PEP 8?",
+  "doc": "pep-0008.rst",
+  "gold": "block comments",
+  "split": "test2"
+ },
+ {
+  "q": "How are generic functions parameterized with TypeVar in PEP 484?",
+  "doc": "pep-0484.rst",
+  "gold": "TypeVar",
+  "split": "test2"
+ },
+ {
+  "q": "What is Union used for in PEP 484?",
+  "doc": "pep-0484.rst",
+  "gold": "Union",
+  "split": "test2"
+ },
+ {
+  "q": "What is the default port of PostgreSQL?",
+  "doc": null,
+  "split": "test2"
+ },
+ {
+  "q": "Who invented the telephone?",
+  "doc": null,
+  "split": "test2"
+ },
+ {
+  "q": "How do I center a div in CSS?",
+  "doc": null,
+  "split": "test2"
+ },
+ {
+  "q": "What is the population of Brazil?",
+  "doc": null,
+  "split": "test2"
+ },
+ {
+  "q": "How many players are on a soccer team?",
+  "doc": null,
+  "split": "test2"
+ },
+ {
+  "q": "What does HTTP status 418 mean?",
+  "doc": null,
+  "split": "test2"
+ }
 ]

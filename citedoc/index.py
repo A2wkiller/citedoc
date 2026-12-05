@@ -20,6 +20,34 @@ class Chunk:
     end: int
     text: str
 
+def chunk_sections(path, words=110):
+    """Section-aware chunks: break at RST/Markdown headings, then cap size; heading text is kept in each chunk."""
+    name = os.path.basename(path)
+    with open(path, encoding="utf-8", errors="replace") as f:
+        lines = f.read().splitlines()
+    starts = [0]
+    for i in range(1, len(lines)):
+        if re.fullmatch(r"([=\-~^#*])\1{3,}\s*", lines[i]) and lines[i - 1].strip() and not re.fullmatch(r"([=\-~^#*])\1{3,}\s*", lines[i - 1]):
+            starts.append(i - 1)
+        elif lines[i].startswith("#") and lines[i].lstrip("#").startswith(" "):
+            starts.append(i)
+    starts = sorted(set(starts)) + [len(lines)]
+    out = []
+    for a, b in zip(starts, starts[1:]):
+        head = lines[a].strip().lstrip("# ")
+        i = a
+        while i < b:
+            j, n = i, 0
+            while j < b and n < words:
+                n += len(lines[j].split()); j += 1
+            text = "\n".join(lines[i:j]).strip()
+            if i > a:
+                text = head + "\n" + text
+            if text:
+                out.append(Chunk(name, i + 1, j, text))
+            i = j
+    return out
+
 def chunk_file(path, words=110, stride=70):
     name = os.path.basename(path)
     with open(path, encoding="utf-8", errors="replace") as f:
@@ -53,12 +81,12 @@ class Index:
         self.idf = {w: math.log(1 + (n - d + 0.5) / (d + 0.5)) for w, d in df.items()}
 
     @classmethod
-    def from_dir(cls, d, **kw):
+    def from_dir(cls, d, mode="window", **kw):
         chunks = []
         for fn in sorted(os.listdir(d)):
             p = os.path.join(d, fn)
             if os.path.isfile(p) and fn.endswith((".txt", ".md", ".rst")):
-                chunks += chunk_file(p, **kw)
+                chunks += (chunk_sections(p, **kw) if mode == "sections" else chunk_file(p, **kw))
         return cls(chunks)
 
     def search(self, query, k=3):

@@ -1,5 +1,8 @@
-tuned on dev: min_cov=0.4 min_score=10
-dev answerable_correct=0.33 unanswerable_refused=1.00 {'correct': 5, 'wrong_doc': 6, 'wrong_refusal': 1, 'doc_ok_span_miss': 3, 'refuse_ok': 7}
-test answerable_correct=0.62 unanswerable_refused=1.00 {'correct': 10, 'wrong_refusal': 2, 'doc_ok_span_miss': 1, 'wrong_doc': 3, 'refuse_ok': 7}
-test retrieval hit@1=9/16 hit@3=16/16
-test baseline (never refuse) answerable_correct=0.69 unanswerable_refused=0.14
+chunking: window 498 chunks
+tuned on dev+test pool (test2 untouched): min_cov=0.4 min_score=10 lam=0.8
+dev answerable_correct=0.40 unanswerable_refused=1.00 {'correct': 6, 'wrong_doc': 6, 'wrong_refusal': 1, 'doc_ok_span_miss': 2, 'refuse_ok': 7}
+test answerable_correct=0.69 unanswerable_refused=1.00 {'correct': 11, 'wrong_refusal': 2, 'doc_ok_span_miss': 1, 'wrong_doc': 2, 'refuse_ok': 7}
+test2 answerable_correct=0.50 unanswerable_refused=1.00 {'correct': 7, 'wrong_refusal': 2, 'doc_ok_span_miss': 4, 'wrong_doc': 1, 'refuse_ok': 6}
+test2 retrieval hit@1=6/14 hit@3=14/14
+test2 answerable with gold in best-or-also-see sources: 12/14
+test2 baseline (never refuse) answerable_correct=0.57 unanswerable_refused=0.17

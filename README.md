@@ -10,21 +10,26 @@ This is a retrieval baseline, not an LLM. The `answer()` function is the one pla
 python -m citedoc.cli data/docs "What is the maximum line length in PEP 8?" --min-cov 0.4 --min-score 10
 ```
 
+The CLI prints the cited answer plus an `Also see:` line with the next-best passages.
+
 ## Evaluation (measured, `python eval/run_eval.py`)
 
-Corpus: 8 Python Enhancement Proposals (PEP 8, 20, 257, 484, 498, 572, 585, 634; PEP text is public domain), 498 chunks.
-Questions: 45 hand-written ones in `eval/questions.json`, split into dev (tuning) and test (held out). Answerable questions have a gold document and a gold phrase that must appear in the cited chunk. Unanswerable questions have no support in the corpus.
+Corpus: 8 Python Enhancement Proposals (PEP 8, 20, 257, 484, 498, 572, 585, 634; PEP text is public domain), 498 chunks (455 with `--mode sections`).
+Questions: 65 hand-written ones in `eval/questions.json`. Answerable questions have a gold document and a gold phrase that must appear in the cited chunk; unanswerable ones have no support in the corpus. Splits: `dev` and `test` (used together as the tuning pool for thresholds and the rerank weight) and `test2`, 20 questions written afterwards and never used for tuning.
 
-Thresholds were picked by grid search on the dev split only (`min_cov=0.4`, `min_score=10`).
+Current default (rerank across the top 8 passages, `min_cov=0.4`, `min_score=10`, `lam=0.8`):
 
-| Split | Answerable: correct citation | Unanswerable: correctly refused |
+| Split | Answerable: best citation holds the gold phrase | Unanswerable: correctly refused |
 |---|---|---|
-| dev | 5 of 15 (0.33) | 7 of 7 |
-| test | 10 of 16 (0.62) | 7 of 7 |
+| dev | 6 of 15 | 7 of 7 |
+| test | 11 of 16 | 7 of 7 |
+| test2 (untouched) | 7 of 14 | 6 of 6 |
 
-Test split details: 10 correct, 3 cited the wrong document, 1 right document but the gold phrase not in the cited chunk, 2 wrongly refused. Retrieval alone: the gold phrase is in the top-1 chunk for 9 of 16 test questions and in the top-3 for 16 of 16. Without the refusal gate the test score is 0.69 on answerable questions but 0.14 refusals (1 of 7), so the gate trades some recall for not answering unrelated questions.
+On test2, the gold phrase is in the best citation or one of the two "also see" passages for 12 of 14 answerable questions (2 were wrongly refused). Retrieval alone: gold in the top-1 chunk for 6 of 14, top-3 for 14 of 14.
 
-Caveats: the question set is small and written by the repo author, so the numbers are noisy (one question is about 6 points on the test split). Dev is lower than test, which shows the variance. Sentence selection is the weak part: top-3 retrieval is perfect, so a reranker or an LLM reading the top chunks is the obvious next step. Gold-phrase matching is a proxy for answer correctness, not a human judgment.
+What changed from the first version, and what did not: v1 scored 8 of 14 on test2 (0.57). Sentence reranking scored 7 of 14, section-aware chunking (`--mode sections`) scored 10 of 14 on test2 but was worse on the tuning pool (13 of 31 vs 17 of 31), so neither is a demonstrated gain; at this sample size the differences are noise. The change that does help users is the "also see" list of the next-best passages, which turns a 50% exact-hit into 86% of questions with the gold passage visible. No change here replaces the need for a stronger reader.
+
+Caveats: small author-written question set, so one question is 5 to 7 points. Gold-phrase matching is a proxy for correctness, not a human judgment. No LLM generator is used or tested; sentence selection is the weak part and a reranker or an LLM reading the top passages is the obvious next step.
 
 ## Tests
 

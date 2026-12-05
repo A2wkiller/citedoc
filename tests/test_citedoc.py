@@ -25,3 +25,8 @@ def test_citation_range_valid():
     r = answer(mk(DOC), "How long are beta service logs stored?", min_cov=0.4, min_score=1)
     doc, s, e = r.citations[0]
     assert doc == "a.txt" and 1 <= s <= e
+
+def test_also_see_lists_other_passages():
+    text = "\n".join([f"Section {i} covers topic{i} and alpha rate limits for service{i}." for i in range(30)])
+    r = answer(mk(text), "alpha rate limits for service3", min_cov=0.3, min_score=1)
+    assert not r.refused and isinstance(r.also_see, list)
