@@ -59,6 +59,18 @@ Same grading as above (the cited passage must contain the gold phrase). One run 
 
 The refusal gate (`min_cov=0.4`, `min_score=10`, set on the small PEP set) answered 149 of 150 in-corpus questions but refused only 14 of 40 (35%) third-party questions. Programming docstrings share a lot of everyday vocabulary, so the lexical gate is weak here; an LLM reader or an embedding-based gate is needed for that case.
 
+
+## Refusal-gate study on real code (`eval/gate_study.py`)
+
+The lexical gate refused only 35% of off-corpus code-doc questions. I added an optional rare-term check (`answer(..., rare_cov=0.67, rare_T=3.0, min_score=14)`): a question is refused unless the best passage contains at least that share of the question's rare terms. Thresholds were chosen on a dev draw (60 answerable, 40 off-corpus) and reported on a disjoint test draw (150 answerable, 40 off-corpus) from the same stdlib corpus. The first version of this study had overlapping draws; that was caught and fixed before these numbers.
+
+| Test draw | Answered in-corpus | Refused off-corpus |
+|---|---|---|
+| old gate (cov 0.4, score 10) | 0.993 | 0.350 |
+| rare-term gate | 0.987 | 0.950 |
+
+It does not transfer: on the hand-written PEP questions, which paraphrase the source instead of reusing its words, the same style of gate over-refuses (for example 2 of 14 answerable test2 questions answered). So `rare_cov` is off by default (0.0). Use it for questions that reuse the corpus vocabulary, such as code search, and not for free-form natural questions. An LLM reader reading the top passages is the other option; its refusal rate on off-corpus code questions was not measured (the run timed out).
+
 ## Tests
 
 ```

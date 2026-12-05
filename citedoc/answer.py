@@ -17,13 +17,13 @@ def sentences(text):
     flat = re.sub(r"\s+", " ", text)
     return [s.strip() for s in re.split(r"(?<=[.!?:])\s+", flat) if len(s.split()) >= 4]
 
-def answer(index, question, k=3, min_cov=0.6, min_score=4.0, n_sent=2, rerank_k=8, lam=0.2):
+def answer(index, question, k=3, min_cov=0.6, min_score=4.0, n_sent=2, rerank_k=8, lam=0.2, rare_cov=0.0, rare_T=3.0):
     hits = index.search(question, k=max(k, rerank_k))
     if not hits:
         return Answer(REFUSAL, True)
     score, top = hits[0]
     cov = index.coverage(question, top)
-    if cov < min_cov or score < min_score:
+    if cov < min_cov or score < min_score or index.rare_coverage(question, top, rare_T) < rare_cov:
         return Answer(REFUSAL, True, [], score, cov)
     q = set(tokenize(question))
     # rerank across top candidates: best sentence idf-overlap (+ small bm25 prior)

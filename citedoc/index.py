@@ -102,6 +102,14 @@ class Index:
         out.sort(reverse=True)
         return [(s, self.chunks[i]) for s, i in out[:k] if s > 0]
 
+    def rare_coverage(self, query, chunk, T=3.0):
+        """Share of the query's rare terms (idf >= T, or unseen in the corpus) found in the chunk."""
+        rare = [w for w in set(tokenize(query)) if self.idf.get(w, 99.0) >= T]
+        if not rare:
+            return 1.0
+        have = set(tokenize(chunk.text))
+        return sum(w in have for w in rare) / len(rare)
+
     def coverage(self, query, chunk):
         """Share of query idf mass found in the chunk."""
         q = set(tokenize(query))
