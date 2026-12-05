@@ -31,6 +31,23 @@ What changed from the first version, and what did not: v1 scored 8 of 14 on test
 
 Caveats: small author-written question set, so one question is 5 to 7 points. Gold-phrase matching is a proxy for correctness, not a human judgment. No LLM generator is used or tested; sentence selection is the weak part and a reranker or an LLM reading the top passages is the obvious next step.
 
+
+## Optional LLM reader (measured)
+
+`citedoc/reader.py` sends the top 3 passages to a model on Groq's free tier (`openai/gpt-oss-20b`, temperature 0) and asks for an answer plus the number of the passage it came from, or `null` if the passages do not answer. The same lexical gate runs first, so clearly unrelated questions never reach the model. The API key is read only from the `GROQ_API_KEY` environment variable; nothing is stored, logged or written to files.
+
+```
+export GROQ_API_KEY=...   # your own key
+python eval/run_llm_eval.py test2 test
+```
+
+| Split | Extractive default | With LLM reader | Unanswerable refused (reader) |
+|---|---|---|---|
+| test2 (untouched, 14 answerable) | 7 / 14 | 11 / 14 | 6 / 6 |
+| test (16 answerable; part of the pool used to set the lexical gate) | 11 / 16 | 13 / 16 | 7 / 7 |
+
+Same grading as above (the cited passage must contain the gold phrase). One run each, so model nondeterminism is not measured; the question sets are still small and hand-written. This does not measure whether the sentence the model wrote is faithful to the passage, only that it picked the right source.
+
 ## Tests
 
 ```
