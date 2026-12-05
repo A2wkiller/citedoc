@@ -48,6 +48,17 @@ python eval/run_llm_eval.py test2 test
 
 Same grading as above (the cited passage must contain the gold phrase). One run each, so model nondeterminism is not measured; the question sets are still small and hand-written. This does not measure whether the sentence the model wrote is faithful to the passage, only that it picked the right source.
 
+## Larger check on real code (auto-generated questions)
+
+`python eval/run_stdlib_eval.py` builds 150 questions from the first sentence of real Python stdlib function docstrings (corpus: 152 stdlib files, 6,020 chunks; gold = the defining file) plus 40 questions from third-party package docstrings (pytest, pip) that are not in the corpus. Auto-generated questions share vocabulary with the source, so retrieval scores are optimistic.
+
+| | hit@1 | hit@3 |
+|---|---|---|
+| naive word-overlap baseline | 0.960 | 0.980 |
+| BM25 (citedoc) | 0.993 | 1.000 |
+
+The refusal gate (`min_cov=0.4`, `min_score=10`, set on the small PEP set) answered 149 of 150 in-corpus questions but refused only 14 of 40 (35%) third-party questions. Programming docstrings share a lot of everyday vocabulary, so the lexical gate is weak here; an LLM reader or an embedding-based gate is needed for that case.
+
 ## Tests
 
 ```

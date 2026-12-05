@@ -1,0 +1,9 @@
+corpus: 152 stdlib files, 6020 chunks; answerable questions 150; unanswerable (third-party docstrings) 40
+retrieval, file-level hit@1 / hit@3 over 150 questions:
+  naive word-overlap baseline: 0.960 / 0.980
+  BM25 (citedoc):              0.993 / 1.000
+  refusal gate min_cov=0.4 min_score=10: answered 149/150 answerable (0.993); refused 14/40 third-party questions (0.350)
+
+real	1m37.568s
+user	1m36.093s
+sys	0m0.104s
